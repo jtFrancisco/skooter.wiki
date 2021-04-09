@@ -21,42 +21,50 @@ In config/routes.rb add these lines:
 
 
 ### step 7
-  $ rails active_storage:install
+`$ rails active_storage:install`
 
 ### Step 8
-  $ rails db:migrate
+`$ rails db:migrate`
 
 ### Step 9
-  add to gemfile:
-  gem 'figaro'  
+
+`add to gemfile:`
+  
+`gem 'figaro'  `
 
 ### Step 10
-  $ bundle install
+`$ bundle install`
 
 ### Step 11
-  $ bundle exec figaro install
+`$ bundle exec figaro install`
 
 ### Step 12
   Add this to config/application.yml:
+
     production:
     development:
       DOMAIN_PORT: "443"
       DOMAIN: "https://e98978bc.ngrok.io"
 
+
 ### Step 13
+
 add to gemfile:
-  gem 'crack'
-  gem "responders"
-  gem 'skooter', github: 'donBigote/skooter', branch: 'master'
+
+`gem 'crack'`
+  
+`gem "responders"`
+
+`gem 'skooter', github: 'donBigote/skooter', branch: 'master'`
 
 ### Step 14
-  $ bundle install
+`$ bundle install`
 
 ### Step 15
-  $ rails g skooter:install
+`$ rails g skooter:install`
 
 ### Step 16
-  $ rails db:migrate
+`$ rails db:migrate`
 
 ### Step 17
   Take this excel file:
@@ -79,37 +87,47 @@ add to gemfile:
   Upload: tree_survey.xml
 
 ### Step 20
-  Open another terminal window from the project location
-  Run:
-  $ ngrok http 3000
-  * You will need to set up ngrok on your machine for this to work
+Open another terminal window from the project location
+Run:
+`$ ngrok http 3000`
+* You will need to set up ngrok on your machine for this to work
 
-  Then, copy the forwarding url:  
-    for example:
-      https://52b50869d779.ngrok.io
+Then, copy the forwarding url:  
+for example:
+https://52b50869d779.ngrok.io
 
-  And paste it in your config/application.yml:
+And paste it in your config/application.yml:
+
     production:
     development:
+      DOMAIN_PORT: "443"
       DOMAIN: "https://52b50869d779.ngrok.io"
 
-  Add this line to the bottom of your development.rb
-    config.hosts.clear
+Add this line to the bottom of your development.rb
 
-  Restart the server:
-    $ rails s    
+`config.hosts.clear`
+
+
+Restart the server:
+
+`$ rails s`
 
 
 ### Step 21
+
   Set up ODK Collect config in ODK Collect
+
   Get tree survey form
-  Fill out surve
+
+  Fill out survey
+
   Send survey to the app's server
 
 ### Step 22
   In controllers/skooter/odk_controller.rb
 
     1. replace the set_example(record) function with this:
+
     def set_tree(record)
       puts "=======================XML Object======================="
       puts "### XML Object: #{record}"
@@ -127,6 +145,7 @@ add to gemfile:
     end
 
     2. replace the prepare_object(model, record) block with this:
+
       def prepare_object(model, record)
         puts "==============> #{model}"
         case model
@@ -141,6 +160,8 @@ add to gemfile:
       end
 
 Step 23### 
+
   Fill out the form and send it to the server
+
   Refresh your trees/index page and you should see a new tree saved in the database.
 
