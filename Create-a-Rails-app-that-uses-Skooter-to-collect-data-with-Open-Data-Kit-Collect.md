@@ -165,7 +165,7 @@ Restart the server:
 
   Refresh your trees/index page and you should see a new tree saved in the database.
 
-###Step 24
+### Step 24
 After you set up authorization go to `controllers/skooter/odk_controller.rb`:
 
 and uncomment line 6:
