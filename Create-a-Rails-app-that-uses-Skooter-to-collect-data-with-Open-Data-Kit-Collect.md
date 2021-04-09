@@ -1,65 +1,64 @@
-Step 1:
-  $ rails new skooter_test --database=postgresql
+### Step 1
+`$ rails new skooter_test --database=postgresql`
 
-Step 2:
-  $ rails db:create
+### Step 2
+`$ rails db:create`
 
-Step 3:
-  $ rails s
+### Step 3
+`$ rails s`
 
-Step 4:
-  $ rails g scaffold trees species:string coordinates:jsonb metadata:jsonb
+### Step 4
+`$ rails g scaffold trees species:string coordinates:jsonb metadata:jsonb`
 
-Step 5:
-  $ rails db:migrate
+### Step 5
+`$ rails db:migrate`
 
-Step 6:
-  In config/routes.rb:
-  
-  Rails.application.routes.draw do
-    root to: 'trees#index'
-    resources :trees
-  end
+### Step 6
+In config/routes.rb add these lines:  
+`root to: 'trees#index'`
 
-step 7:
+`resources :trees `
+
+
+### step 7
   $ rails active_storage:install
 
-Step 8:
+### Step 8
   $ rails db:migrate
 
-Step 9: 
+### Step 9
   add to gemfile:
   gem 'figaro'  
 
-Step 10:
+### Step 10
   $ bundle install
 
-Step 11:
+### Step 11
   $ bundle exec figaro install
 
-Step 12:
+### Step 12
   Add this to config/application.yml:
     production:
     development:
       DOMAIN_PORT: "443"
       DOMAIN: "https://e98978bc.ngrok.io"
 
-Step 13:
+### Step 13
 add to gemfile:
   gem 'crack'
   gem "responders"
   gem 'skooter', github: 'donBigote/skooter', branch: 'master'
 
-Step 14:
+### Step 14
   $ bundle install
 
-Step 15:
+### Step 15
   $ rails g skooter:install
 
-Step 16:
+### Step 16
   $ rails db:migrate
 
-Step 17:
+### Step 17
   Take this excel file:
   tree_survey.xlsx
 
@@ -69,17 +68,17 @@ Step 17:
   then download the resulting xml file:
   tree_survey.xml
 
-Step 18:
+### Step 18
   navigate to:
   http://localhost:3000/skooter/forms/new
 
-Step 19:
+### Step 19
   Fill out the form like this:
   Name: tree_survey
   Description: tree_survey  
   Upload: tree_survey.xml
 
-Step 20:
+### Step 20
   Open another terminal window from the project location
   Run:
   $ ngrok http 3000
@@ -101,13 +100,13 @@ Step 20:
     $ rails s    
 
 
-Step 21:
+### Step 21
   Set up ODK Collect config in ODK Collect
   Get tree survey form
   Fill out surve
   Send survey to the app's server
 
-Step 22:
+### Step 22
   In controllers/skooter/odk_controller.rb
 
     1. replace the set_example(record) function with this:
@@ -141,7 +140,7 @@ Step 22:
         end unless model.nil? && record.nil?
       end
 
-Step 23:
+Step 23### 
   Fill out the form and send it to the server
   Refresh your trees/index page and you should see a new tree saved in the database.
 
