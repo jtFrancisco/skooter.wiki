@@ -165,3 +165,11 @@ Restart the server:
 
   Refresh your trees/index page and you should see a new tree saved in the database.
 
+###Step 24
+After you set up authorization go to `controllers/skooter/odk_controller.rb`:
+
+and uncomment line 6:
+
+`before_action :check_auth`
+
+You can also control access to the forms pages in the Rails app by using a before_action in `controllers/skooter/forms_controller.rb`:
